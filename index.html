@@ -1,0 +1,82 @@
+<!DOCTYPE html><html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Aplikasi Sekolah</title>
+  <style>
+    body { font-family: Arial; background:#f4f4f4; padding:20px }
+    .box { background:#fff; padding:20px; border-radius:8px; max-width:500px; margin:auto }
+    h2 { text-align:center }
+    input, select, button { width:100%; padding:10px; margin-top:10px }
+    button { background:#4CAF50; color:#fff; border:none }
+    .hidden { display:none }
+    ul { padding:0 }
+    li { list-style:none; padding:8px; border-bottom:1px solid #ddd }
+  </style>
+</head>
+<body><div class="box" id="loginBox">
+  <h2>Login Email</h2>
+  <input id="email" type="email" placeholder="Email">
+  <input id="kelasLogin" placeholder="Kelas. Contoh X IPA 1">
+  <button onclick="login()">Masuk</button>
+</div><div class="box hidden" id="kelasBox">
+  <h2 id="judulKelas"></h2>  <h3>Absensi</h3>
+  <input id="nama" placeholder="Nama siswa">
+  <select id="status">
+    <option>Hadir</option>
+    <option>Izin</option>
+    <option>Sakit</option>
+    <option>Alpa</option>
+  </select>
+  <button onclick="tambahAbsen()">Simpan Absen</button>
+  <ul id="absenList"></ul>  <h3>Jadwal Tugas</h3>
+  <input id="mapel" placeholder="Mata pelajaran">
+  <input id="tugas" placeholder="Nama tugas">
+  <input id="deadline" type="date">
+  <button onclick="tambahTugas()">Tambah Tugas</button>
+  <ul id="tugasList"></ul>
+</div><script>
+  let kelasAktif = '';
+
+  function login() {
+    const email = document.getElementById('email').value;
+    const kelas = document.getElementById('kelasLogin').value;
+    if(email === '' || kelas === '') return;
+
+    const siswa = email.endsWith('@gmail.com') || email.endsWith('@sma.belajar.id');
+    const guru = email.endsWith('@guru.sma.belajar.id');
+
+    if(!siswa && !guru) {
+      alert('Email tidak sesuai');
+      return;
+    }
+
+    kelasAktif = kelas;
+    document.getElementById('judulKelas').textContent = 'Kelas ' + kelasAktif;
+    document.getElementById('loginBox').classList.add('hidden');
+    document.getElementById('kelasBox').classList.remove('hidden');
+  }
+
+  function tambahAbsen() {
+    const nama = document.getElementById('nama').value;
+    const status = document.getElementById('status').value;
+    if(nama === '') return;
+    const li = document.createElement('li');
+    li.textContent = nama + ' - ' + status;
+    document.getElementById('absenList').appendChild(li);
+    document.getElementById('nama').value = '';
+  }
+
+  function tambahTugas() {
+    const mapel = document.getElementById('mapel').value;
+    const tugas = document.getElementById('tugas').value;
+    const deadline = document.getElementById('deadline').value;
+    if(mapel === '' || tugas === '' || deadline === '') return;
+    const li = document.createElement('li');
+    li.textContent = mapel + ' | ' + tugas + ' | ' + deadline;
+    document.getElementById('tugasList').appendChild(li);
+    document.getElementById('mapel').value = '';
+    document.getElementById('tugas').value = '';
+    document.getElementById('deadline').value = '';
+  }
+</script></body>
+</html>
