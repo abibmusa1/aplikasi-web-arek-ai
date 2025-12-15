@@ -28,21 +28,44 @@
     <option>Alpa</option>
   </select>
   <button onclick="tambahAbsen()">Simpan Absen</button>
-  <ul id="absenList"></ul>  <h3>Jadwal Tugas</h3>
-  <input id="mapel" placeholder="Mata pelajaran">
-  <input id="tugas" placeholder="Nama tugas">
-  <input id="deadline" type="date">
-  <button onclick="tambahTugas()">Tambah Tugas</button>
-  <ul id="tugasList"></ul>
+  <ul id="absenList"></ul>  <h3 id="judulTugas">Jadwal Tugas</h3>
+  <div id="tugasSiswa">
+    <input id="mapel" placeholder="Mata pelajaran">
+    <input id="tugas" placeholder="Nama tugas">
+    <input id="deadline" type="date">
+    <button onclick="tambahTugas()">Tambah Tugas</button>
+  </div>
+  <ul id="tugasList"></ul>  <h3 id="judulGuru" class="hidden">Jadwal Hadir Guru</h3>
+  <div id="guruBox" class="hidden">
+    <input id="namaGuru" placeholder="Nama guru">
+    <input id="jamHadir" type="time">
+    <button onclick="tambahHadirGuru()">Simpan Hadir</button>
+    <ul id="guruList"></ul>
+  </div>
 </div><script>
+  const users = [
+    { email: 'siswa1@gmail.com', role: 'siswa', kelas: 'X IPA 1' },
+    { email: 'siswa2@sma.belajar.id', role: 'siswa', kelas: 'X IPA 1' },
+    { email: 'guru1@guru.sma.belajar.id', role: 'guru', kelas: 'X IPA 1' }
+  ];
+
   let kelasAktif = '';
+  let role = '';;
 
   function login() {
     const email = document.getElementById('email').value;
     const kelas = document.getElementById('kelasLogin').value;
     if(email === '' || kelas === '') return;
 
-    const siswa = email.endsWith('@gmail.com') || email.endsWith('@sma.belajar.id');
+    const user = users.find(u => u.email === email);
+
+    if(!user) {
+      alert('User tidak terdaftar');
+      return;
+    }
+
+    const siswa = user.role === 'siswa';
+    const guru = user.role === 'guru';('@gmail.com') || email.endsWith('@sma.belajar.id');
     const guru = email.endsWith('@guru.sma.belajar.id');
 
     if(!siswa && !guru) {
@@ -50,9 +73,18 @@
       return;
     }
 
-    kelasAktif = kelas;
+    role = guru ? 'guru' : 'siswa';
+    }
+
+    kelasAktif = user.kelas;
     document.getElementById('judulKelas').textContent = 'Kelas ' + kelasAktif;
     document.getElementById('loginBox').classList.add('hidden');
+    if(role === 'guru') {
+      document.getElementById('tugasSiswa').classList.add('hidden');
+      document.getElementById('judulTugas').classList.add('hidden');
+      document.getElementById('guruBox').classList.remove('hidden');
+      document.getElementById('judulGuru').classList.remove('hidden');
+    }
     document.getElementById('kelasBox').classList.remove('hidden');
   }
 
@@ -67,6 +99,7 @@
   }
 
   function tambahTugas() {
+    if(role !== 'siswa') return;
     const mapel = document.getElementById('mapel').value;
     const tugas = document.getElementById('tugas').value;
     const deadline = document.getElementById('deadline').value;
@@ -77,6 +110,17 @@
     document.getElementById('mapel').value = '';
     document.getElementById('tugas').value = '';
     document.getElementById('deadline').value = '';
+  }
+function tambahHadirGuru() {
+    if(role !== 'guru') return;
+    const nama = document.getElementById('namaGuru').value;
+    const jam = document.getElementById('jamHadir').value;
+    if(nama === '' || jam === '') return;
+    const li = document.createElement('li');
+    li.textContent = nama + ' hadir pukul ' + jam;
+    document.getElementById('guruList').appendChild(li);
+    document.getElementById('namaGuru').value = '';
+    document.getElementById('jamHadir').value = '';
   }
 </script></body>
 </html>
